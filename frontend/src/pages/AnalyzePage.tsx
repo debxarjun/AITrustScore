@@ -86,6 +86,11 @@ export const AnalyzePage: React.FC<AnalyzePageProps> = ({ onAnalysisComplete }) 
     try {
       const result = await api.analyze(title || "Untitled Content Analysis", body, sourceUrl, isDemo);
       clearInterval(interval);
+      try {
+        sessionStorage.setItem(`aitrustscore:analysis:${result.content_id}`, JSON.stringify(result));
+      } catch {
+        // The backend report remains available when session storage is disabled.
+      }
       onAnalysisComplete(result.content_id);
     } catch (err: any) {
       clearInterval(interval);

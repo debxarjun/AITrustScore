@@ -1,0 +1,3 @@
+# Root dependency manifest lets Vercel detect and package the FastAPI app.
+-r backend/requirements.txt
+fastapi==0.141.1

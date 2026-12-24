@@ -20,6 +20,18 @@ export const AnalysisResultPage: React.FC<AnalysisResultPageProps> = ({ contentI
     async function load() {
       try {
         setLoading(true);
+        const cached = sessionStorage.getItem(`aitrustscore:analysis:${contentId}`);
+        if (cached) {
+          try {
+            const cachedResult = JSON.parse(cached) as AnalysisResult;
+            if (cachedResult.content_id === contentId) {
+              setResult(cachedResult);
+              return;
+            }
+          } catch {
+            sessionStorage.removeItem(`aitrustscore:analysis:${contentId}`);
+          }
+        }
         const data = await api.getAnalysis(contentId);
         setResult(data);
       } catch (err: any) {

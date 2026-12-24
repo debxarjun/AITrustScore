@@ -217,3 +217,10 @@ $env:PYTHONPATH="C:\Users\Debarjun\.gemini\antigravity\scratch\AITrustScore\back
 1. **Analytical vs. Absolute Truth:** AITrustScore quantifies evidentiary alignment against configured knowledge bases and peer-reviewed consensus. It does not claim metaphysical certainty.
 2. **Novel Discoveries:** Breaking scientific events published within hours may temporarily receive an `Insufficient Evidence` status until primary data repositories or peer-reviewed preprints are indexed.
 3. **Context Dependency:** Sarcasm, satire, and rhetorical hyperbole in creative prose may be flagged as low linguistic reliability unless explicitly denoted.
+
+
+## Deploy to Vercel
+
+Import this repository in Vercel and keep the project Root Directory at the repository root. The root Vercel configuration builds the React/Vite frontend and packages it with the FastAPI app; no external fact-check API key is required for the deterministic demo provider.
+
+For a quick demo, the app uses SQLite under Vercel's temporary `/tmp` directory. That database can reset when serverless instances restart, so do not rely on it for durable user accounts or history. For persistent use, set a stable `SECRET_KEY` and a managed PostgreSQL `DATABASE_URL` in Vercel Project Settings. `GOOGLE_FACTCHECK_API_KEY` is optional; without it, analysis uses the built-in deterministic demo provider.

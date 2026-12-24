@@ -1,6 +1,6 @@
 import os
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -109,7 +109,7 @@ if os.path.exists(frontend_dist):
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
         if full_path.startswith("api") or full_path in ["docs", "redoc", "openapi.json"]:
-            return None
+            raise HTTPException(status_code=404, detail="Not found")
         candidate = os.path.join(frontend_dist, full_path)
         if os.path.isfile(candidate):
             return FileResponse(candidate)
