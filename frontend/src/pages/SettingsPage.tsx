@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Sliders, Sun, Moon, User, Check, GraduationCap } from "lucide-react";
+import { Sliders, Sun, Moon, User, Check } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { api } from "../services/api";
@@ -38,7 +38,6 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fadeIn pb-16">
-      
       <div>
         <h1 className="text-2xl font-bold text-white light:text-slate-900">Settings & Configuration</h1>
         <p className="text-xs text-slate-400 light:text-slate-500 mt-1">
@@ -53,7 +52,6 @@ export const SettingsPage: React.FC = () => {
         </div>
       )}
 
-      {/* User Profile Card */}
       <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 light:border-slate-200 light:bg-white space-y-4">
         <h2 className="text-sm font-bold text-white light:text-slate-900 uppercase tracking-wider flex items-center space-x-2">
           <User className="w-4 h-4 text-emerald-400" />
@@ -82,7 +80,6 @@ export const SettingsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Appearance Card */}
       <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 light:border-slate-200 light:bg-white space-y-4">
         <h2 className="text-sm font-bold text-white light:text-slate-900 uppercase tracking-wider flex items-center space-x-2">
           {theme === "dark" ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-400" />}
@@ -95,6 +92,8 @@ export const SettingsPage: React.FC = () => {
           </div>
           <button
             onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "light"}
             className="flex items-center space-x-2 px-4 py-2 rounded-xl border border-slate-800 hover:bg-slate-800 light:border-slate-300 light:hover:bg-slate-100 font-semibold transition-colors"
           >
             {theme === "dark" ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />}
@@ -103,7 +102,6 @@ export const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Scoring Engine Rule Weights Config */}
       <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 light:border-slate-200 light:bg-white space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-white light:text-slate-900 uppercase tracking-wider flex items-center space-x-2">
@@ -141,18 +139,6 @@ export const SettingsPage: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* Project Viva Metadata */}
-      <div className="p-5 rounded-2xl border border-slate-800/80 bg-slate-900/20 text-xs text-slate-400 space-y-2">
-        <div className="flex items-center space-x-2 text-emerald-400 font-semibold">
-          <GraduationCap className="w-4 h-4" />
-          <span>Academic Information</span>
-        </div>
-        <p>Student: <strong>Tamohar Das</strong> (24BPS1016)</p>
-        <p>Institution: <strong>VIT Chennai</strong> | School of Computer Science & Engineering</p>
-        <p>Specialization: <strong>Cyber Physical Systems</strong></p>
-      </div>
-
     </div>
   );
 };
