@@ -6,6 +6,7 @@ from app.models.models import User
 from app.schemas.schemas import UserCreate, UserLogin, UserResponse, Token
 from app.core.security import hash_password, verify_password, create_access_token
 from app.core.dependencies import get_current_user
+from app.core.demo_account import DEMO_ACCESS_TOKEN, ensure_demo_user, matches_demo_credentials
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -36,7 +37,16 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 def login(login_data: UserLogin, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.email == login_data.email.lower()).first()
+    email = login_data.email.strip().lower()
+    if matches_demo_credentials(email, login_data.password):
+        user = ensure_demo_user(db)
+        return {
+            "access_token": DEMO_ACCESS_TOKEN,
+            "token_type": "bearer",
+            "user": user
+        }
+
+    user = db.query(User).filter(User.email == email).first()
     if not user or not verify_password(login_data.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

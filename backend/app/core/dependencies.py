@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.database.session import get_db
 from app.core.security import decode_access_token
 from app.models.models import User
+from app.core.demo_account import DEMO_ACCESS_TOKEN, ensure_demo_user
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
@@ -18,6 +19,9 @@ def get_current_user(
             detail="Authentication required",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    if token == DEMO_ACCESS_TOKEN:
+        return ensure_demo_user(db)
+
     payload = decode_access_token(token)
     if payload is None:
         raise HTTPException(
@@ -45,6 +49,9 @@ def get_optional_user(
 ) -> Optional[User]:
     if not token:
         return None
+    if token == DEMO_ACCESS_TOKEN:
+        return ensure_demo_user(db)
+
     payload = decode_access_token(token)
     if not payload:
         return None

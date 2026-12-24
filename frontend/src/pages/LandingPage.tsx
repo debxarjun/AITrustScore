@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, CheckCircle2, AlertTriangle, ArrowRight, BookOpen, Layers, GraduationCap } from "lucide-react";
+import { Sparkles, CheckCircle2, AlertTriangle, ArrowRight, BookOpen, Layers } from "lucide-react";
 import { ScoreGauge } from "../components/ScoreGauge";
 
 interface LandingPageProps {
@@ -114,21 +114,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Academic Citation Footer */}
-      <section className="max-w-4xl mx-auto px-4 text-center">
-        <div className="p-6 rounded-2xl border border-emerald-500/20 bg-emerald-950/10 light:bg-emerald-50/50 light:border-emerald-200 space-y-2">
-          <div className="flex items-center justify-center space-x-2 text-emerald-400 light:text-emerald-700 font-semibold text-sm">
-            <GraduationCap className="w-5 h-5" />
-            <span>Academic Project Specification</span>
-          </div>
-          <p className="text-xs text-slate-300 light:text-slate-700">
-            <strong>AITrustScore</strong> — An Intelligent Trust Scoring Framework for AI-Generated Content
-          </p>
-          <p className="text-[11px] text-slate-400 light:text-slate-500">
-            Student: <strong>Tamohar Das</strong> | Reg No: <strong>24BPS1016</strong> | Institution: <strong>Vellore Institute of Technology (VIT) Chennai</strong> | Program: <strong>B.Tech CSE (Cyber Physical Systems)</strong>
-          </p>
-        </div>
-      </section>
+
 
     </div>
   );

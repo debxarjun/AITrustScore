@@ -39,9 +39,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   };
 
   const handlePreFillDemo = () => {
-    setName("Tamohar Das");
-    setEmail("tamohar@vit.ac.in");
-    setPassword("DemoPassword123!");
+    setName("Debarjun Chatterjee");
+    setEmail("demo@aitrustscore.app");
+    setPassword("Debarjun@AITrust2026!");
   };
 
   return (
@@ -63,7 +63,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           </h3>
           <p className="text-xs text-slate-400 mt-1">
             {isRegister
-              ? "Join the academic credibility verification platform"
+              ? "Create an account to save and manage your analyses"
               : "Sign in to analyze content and track historical reports"}
           </p>
         </div>
@@ -75,8 +75,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           className="w-full mb-4 flex items-center justify-center space-x-2 py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/20 transition-all"
         >
           <Sparkles className="w-4 h-4" />
-          <span>Fill Viva Demo Credentials (Tamohar Das)</span>
+          <span>Use Demo Account — Debarjun Chatterjee</span>
         </button>
+        <p className="mb-4 -mt-2 text-center text-[11px] text-slate-500">
+          demo@aitrustscore.app · Debarjun@AITrust2026!
+        </p>
 
         {/* Error message */}
         {error && (
@@ -97,7 +100,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   required
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="e.g. Tamohar Das"
+                  placeholder="e.g. Debarjun Chatterjee"
                   className="w-full pl-9 pr-3 py-2 bg-slate-950/60 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 light:bg-slate-50 light:border-slate-200 light:text-slate-900"
                 />
               </div>

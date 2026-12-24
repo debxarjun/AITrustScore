@@ -61,7 +61,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.PROJECT_VERSION,
-    description="An Intelligent Trust Scoring Framework for AI-Generated Content — B.Tech Project by Tamohar Das (24BPS1016, VIT Chennai)",
+    description="An explainable framework for evaluating factual claims in AI-generated content.",
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc"
@@ -87,10 +87,6 @@ def api_info():
     return {
         "project": "AITrustScore",
         "description": "An Intelligent Trust Scoring Framework for AI-Generated Content",
-        "student": "Tamohar Das",
-        "reg_no": "24BPS1016",
-        "institution": "VIT Chennai",
-        "program": "B.Tech CSE (Cyber Physical Systems)",
         "docs": "/docs",
         "status": "online"
     }
@@ -120,10 +116,6 @@ else:
         return {
             "project": "AITrustScore",
             "description": "An Intelligent Trust Scoring Framework for AI-Generated Content",
-            "student": "Tamohar Das",
-            "reg_no": "24BPS1016",
-            "institution": "VIT Chennai",
-            "program": "B.Tech CSE (Cyber Physical Systems)",
             "docs": "/docs",
             "status": "online"
         }
